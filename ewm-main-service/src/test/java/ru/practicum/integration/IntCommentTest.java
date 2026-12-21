@@ -1,6 +1,8 @@
 package ru.practicum.integration;
 
+import lombok.AccessLevel;
 import lombok.RequiredArgsConstructor;
+import lombok.experimental.FieldDefaults;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,14 +29,15 @@ import static org.hamcrest.core.IsNull.notNullValue;
 @Transactional
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.NONE)
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class IntCommentTest {
-    private final UserSrv service;
-    private final EventSrv eventSrv;
-    private final CategorySrv categorySrv;
-    private static NewCategoryDto newCategoryDto;
-    private static NewEventDto eventDto;
-    private static NewUserDto userDto;
-    private static NewCommentDto commentDto;
+    final UserSrv service;
+    final EventSrv eventSrv;
+    final CategorySrv categorySrv;
+    static NewCategoryDto newCategoryDto;
+    static NewEventDto eventDto;
+    static NewUserDto userDto;
+    static NewCommentDto commentDto;
 
     @BeforeEach
     @Sql({"/schema.sql"})

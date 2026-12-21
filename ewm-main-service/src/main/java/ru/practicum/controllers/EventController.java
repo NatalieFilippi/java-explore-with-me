@@ -26,6 +26,12 @@ public class EventController {
 
     private final EventSrv service;
     private final EventClient client;
+    private final String pathRemoveLike = "/users/{userId}/events/{eventId}/comments/{comId}/like";
+    private final String pathGetComments ="/users/{userId}/events/{eventId}/comments";
+    private final String pathLikeComment = "/users/{userId}/events/{eventId}/comments/{comId}/like";
+    private final String pathUpdateComment ="/users/{userId}/events/{eventId}/comments/{comId}";
+    private final String pathDeleteComment = "/users/{userId}/events/{eventId}/comments/{comId}";
+    private final String pathAddComment = "/users/{userId}/events/{eventId}/comments";
 
     /*
     Public
@@ -149,7 +155,7 @@ public class EventController {
     Комментарии
      */
 
-    @PostMapping("/users/{userId}/events/{eventId}/comments")
+    @PostMapping(pathAddComment)
     public CommentDto addComment(@PathVariable long userId,
                                  @PathVariable long eventId,
                                  @Valid @RequestBody NewCommentDto commentDto) {
@@ -157,7 +163,7 @@ public class EventController {
         return service.addComment(userId, eventId, commentDto);
     }
 
-    @DeleteMapping("/users/{userId}/events/{eventId}/comments/{comId}")
+    @DeleteMapping(pathDeleteComment)
     public void deleteComment(@PathVariable long userId,
                               @PathVariable long eventId,
                               @PathVariable long comId) {
@@ -165,7 +171,7 @@ public class EventController {
         service.deleteComment(userId, eventId, comId);
     }
 
-    @PatchMapping("/users/{userId}/events/{eventId}/comments/{comId}")
+    @PatchMapping(pathUpdateComment)
     public CommentDto updateComment(@PathVariable long userId,
                                     @PathVariable long eventId,
                                     @PathVariable long comId,
@@ -174,7 +180,7 @@ public class EventController {
         return service.updateComment(userId, eventId, comId, text);
     }
 
-    @PostMapping("/users/{userId}/events/{eventId}/comments/{comId}/like")
+    @PostMapping(pathLikeComment)
     public void likeComment(@PathVariable long userId,
                             @PathVariable long eventId,
                             @PathVariable long comId) {
@@ -182,7 +188,7 @@ public class EventController {
         service.likeComment(userId, eventId, comId);
     }
 
-    @DeleteMapping("/users/{userId}/events/{eventId}/comments/{comId}/like")
+    @DeleteMapping(pathRemoveLike)
     public void removeLike(@PathVariable long userId,
                            @PathVariable long eventId,
                            @PathVariable long comId) {
@@ -190,7 +196,7 @@ public class EventController {
         service.removeLike(userId, eventId, comId);
     }
 
-    @GetMapping("/users/{userId}/events/{eventId}/comments")
+    @GetMapping(pathGetComments)
     public List<CommentDto> getComments(@PathVariable long userId,
                                         @PathVariable long eventId,
                                         @RequestParam(defaultValue = "RATING") Comment.SortComment sort, //{VALUE=OLD_DATE, NEW_DATE, RATING}
